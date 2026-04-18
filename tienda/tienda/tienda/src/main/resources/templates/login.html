@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5e6d3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .contenedor {
+            width: 320px;
+        }
+
+        .tarjeta {
+            background-color: #fffaf3;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e0c9a6;
+        }
+
+        h2 {
+            text-align: center;
+            color: #5a3e2b;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #7a5c3e;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #842029;
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .campo {
+            margin-bottom: 12px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #7a5c3e;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #e0c9a6;
+            border-radius: 5px;
+        }
+
+        .campo input:focus {
+            outline: none;
+            border-color: #d2b48c;
+        }
+
+        .boton {
+            width: 100%;
+            padding: 10px;
+            background-color: #d2b48c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: #b8956f;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+
+        <h2>Iniciar Sesion</h2>
+        <p class="subtitulo">Ingrese sus datos</p>
+
+        <div th:if="${param.error}" class="error">
+            Usuario o contraseña incorrectos
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="campo">
+                <label>Usuario</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="campo">
+                <label>Contraseña</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit" class="boton">Ingresar</button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle Pedido</title>
+
+    <style>
+        body{
+        font-family:Arial;
+        background:#f5efe6;
+        padding:30px;
+        }
+
+        h2{
+        text-align:center;
+        }
+
+        a{
+        background:#c8a97e;
+        color:white;
+        padding:8px 12px;
+        border-radius:6px;
+        text-decoration:none;
+        margin-right:5px;
+        margin-top: -80;
+        }
+
+        table{
+        width:100%;
+        background:#fffaf3;
+        border-collapse:collapse;
+        border:1px solid #e6d3b3;
+        }
+
+        th{
+        background:#c8a97e;
+        color:white;
+        padding:10px;
+        }
+
+        td{
+        padding:10px;
+        text-align:center;
+        border-bottom:1px solid #e6d3b3;
+        }
+
+        .btn-eliminar{
+        background:#c45a5a;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Detalle Pedido</h2>
+
+<a th:href="@{/api/detallePedido/nuevo}">NuevoProducto</a>
+<a th:href="@{/home}">Volver</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Pedido</th>
+        <th>Producto</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="d : ${detallePedidos}">
+        <td th:text="${d.idDetalle}"></td>
+        <td th:text="${d.cantidadDetalle}"></td>
+        <td th:text="${d.precioDetalle}"></td>
+        <td th:text="${d.idPedido}"></td>
+        <td th:text="${d.idProducto}"></td>
+        <td>
+            <a th:href="@{'/api/detallePedido/editar/' + ${d.idDetalle}}">Editar</a>
+            <a class="btn-eliminar" th:href="@{'/api/detallePedido/eliminar/' + ${d.idDetalle}}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

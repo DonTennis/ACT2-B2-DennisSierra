@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle</title>
+
+    <style>
+        body{
+        font-family:Arial;
+        background:#f5efe6;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        }
+
+        .card{
+        background:#fffaf3;
+        padding:25px;
+        border-radius:10px;
+        width:400px;
+        border:1px solid #e6d3b3;
+        }
+
+        input{
+        width:100%;
+        padding:10px;
+        margin:8px 0;
+        border:1px solid #e6d3b3;
+        }
+
+        button{
+        background:#c8a97e;
+        color:white;
+        padding:10px;
+        border:none;
+        width:100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2 th:text="${modoEdicion} ? 'Editar' : 'Nuevo'"></h2>
+
+    <form th:action="${modoEdicion} ? @{'/api/detallePedido/actualizar/' + ${detallePedido.idDetalle}} : @{/api/detallePedido/guardar}"
+          th:object="${detallePedido}" method="post">
+
+        <input type="number" th:field="*{cantidadDetalle}" placeholder="Cantidad">
+        <input type="number" th:field="*{precioDetalle}" placeholder="Precio">
+        <input type="number" th:field="*{idPedido}" placeholder="Pedido">
+        <input type="number" th:field="*{idProducto}" placeholder="Producto">
+
+        <button>Guardar</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
